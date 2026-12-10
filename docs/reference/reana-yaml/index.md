@@ -29,7 +29,6 @@ The overall structure of `reana.yaml` looks as follows:
 
 | Property | Type         | Mandatory?  | Description                                                                                                              |
 | -------- | ------------ | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
-| version    | _string_     | _optional_  | Specifies REANA version to which the analysis was written for. For example, "0.6.0".                                     |
 | inputs     | _dictionary_ | _optional_  | Specifies all the high-level inputs to the workflow. Can be composed of "files", "directories", "parameters", "options". |
 | workflow   | _dictionary_ | _mandatory_ | Defines computational workflow, using CWL, Serial, Yadage or Snakemake specifications.                                   |
 | outputs    | _dictionary_ | _optional_  | Specifies all the high-level outputs of the workflow. Can be composed of "files" and "directories".                      |
@@ -37,21 +36,10 @@ The overall structure of `reana.yaml` looks as follows:
 
 Each property will be described in detail in the following sections.
 
-### reana.yaml version
+!!! note
 
-The **version** property of `reana.yaml` specifies REANA platform version to which the analysis was written for. It can be useful for long-term preservation in case the REANA specification file structure may change in the future. The property is optional.
-
-The **version** property value is a string:
-
-| Property | Type     | Mandatory? | Description                                                                          |
-| -------- | -------- | ---------- | ------------------------------------------------------------------------------------ |
-| version  | _string_ | _optional_ | Specifies REANA version to which the analysis was written for. For example, "0.6.0". |
-
-The **version** property example:
-
-```yaml
-version: 0.6.0
-```
+    Older `reana.yaml` files may also contain a `version` property. REANA still
+    accepts it, but ignores it. You can safely remove it.
 
 ### reana.yaml inputs
 
