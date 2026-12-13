@@ -96,6 +96,31 @@ shared_storage: # or `infrastructure_storage`
     root_path: "/opt/myreana"
 ```
 
+## Mounting node directories into user jobs
+
+You can mount directories of the cluster nodes into user jobs and Dask workers,
+for example a local disk holding input data, by means of the
+`REANA_JOB_HOSTPATH_MOUNTS` environment variable of the workflow controller.
+Each mount needs a `name` and a `hostPath`. The optional `mountPath` defaults to
+the same path, and the optional `readOnly` defaults to writable, unless the
+[read-only root filesystem](../configuring-read-only-root-filesystem/index.md#host-path-mounts)
+is enabled.
+
+```{ .yaml .copy-to-clipboard }
+components:
+  reana_workflow_controller:
+    environment:
+      REANA_JOB_HOSTPATH_MOUNTS: |
+        [
+          {"name": "data", "hostPath": "/mnt/data", "mountPath": "/data", "readOnly": true}
+        ]
+```
+
+The directory must be present on every node where user jobs can run.
+
+!!! warning
+    This feature is mainly meant for single-user deployments, such as a personal instance writing to a local data disk. On deployments used by several people, mount shared directories read-only, since researchers can choose the UID under which their jobs run.
+
 ## Separating infrastructure storage volume
 
 REANA deployment chart uses only the single shared storage volume by default.
