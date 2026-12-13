@@ -161,6 +161,22 @@ be used to explicitly select the Kerberos service principal hostname used for
 SSH GSSAPI authentication. It must match the Slurm gate node actually reached
 by the SSH connection.
 
+Starting from REANA 1.0.0, `SLURM_HOST_KEYS` can be used to accept only the
+given SSH host keys of the Slurm head node, so that REANA refuses to connect to
+a server posing as it. The keys apply to all the nodes behind `SLURM_HOSTNAME`.
+You can save them with `ssh-keyscan`, and verify their fingerprints with the
+administrators of the Slurm cluster:
+
+```console
+$ ssh-keyscan slurmgate01.example.org > slurm-host-keys
+$ ssh-keygen -lf slurm-host-keys
+```
+
+Once the fingerprints are confirmed, copy the confirmed lines of
+`slurm-host-keys` into `SLURM_HOST_KEYS`. If `SLURM_HOSTNAME` is a
+load-balanced name, scan each of its nodes, as they may have different host
+keys. If `SLURM_HOST_KEYS` is not set, any host key is accepted.
+
 Here is a customisation snippet example:
 
 ```yaml
@@ -171,5 +187,7 @@ components:
   reana_job_controller:
     image: docker.io/reanahub/reana-job-controller-htcondorcern-slurmcern:0.9.0
     environment:
-      SLURM_HOSTNAME: slurmgate01.cern.ch
+      SLURM_HOSTNAME: slurmgate01.example.org
+      SLURM_HOST_KEYS: |
+        ecdsa-sha2-nistp256 AAAABBBBCCCC111122223333...
 ```
