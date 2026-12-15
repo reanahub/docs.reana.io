@@ -656,6 +656,34 @@ Logout from the active REANA server.
 `reana-client logout` revokes the current server's refresh token when possible
 and clears local credentials, retaining its saved connection settings.
 
+<!-- BEGIN generated token command -->
+
+### token
+
+Print the access token for the active REANA server.
+
+The ``token`` command prints the access token that the other commands use.
+A saved token that is about to expire is refreshed first. To call the REANA
+REST API directly, send the token in the ``Authorization: Bearer`` header.
+
+Keep the token private. Anyone who has it can act on your behalf until it
+expires.
+
+Examples:
+
+     $ reana-client token
+
+<!-- END generated token command -->
+
+For example, show who you are logged in as:
+
+```{ .console .copy-to-clipboard }
+$ curl -H "Authorization: Bearer $(reana-client token)" https://reana.example.org/api/you
+```
+
+Access tokens are short-lived. Run `reana-client token` again for each request,
+as in the example above, instead of storing its output.
+
 ## Server connection management commands
 
 As of REANA 0.95 release series, both Python and Go clients can manage saved
