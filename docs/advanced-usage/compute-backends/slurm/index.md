@@ -58,6 +58,12 @@ The available Slurm partition values are listed in [CERN Linux HPC resources](ht
 documentation page. Please see the [Examples](.#examples) section below for some
 concrete examples.
 
+The `slurm_time` value is either a number of minutes, such as `'90'`, or one of
+the other [Slurm time formats](https://slurm.schedmd.com/sbatch.html#OPT_time),
+such as `'2:00:00'` for two hours or `'1-12'` for one day and twelve hours.
+Please write the value in quotes. Note that Slurm stops the jobs that exceed
+their time limit.
+
 ## Handling large files
 
 The CERN Slurm cluster does not share a common filesystem with the REANA
