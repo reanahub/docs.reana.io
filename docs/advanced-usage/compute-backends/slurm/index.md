@@ -64,6 +64,15 @@ such as `'2:00:00'` for two hours or `'1-12'` for one day and twelve hours.
 Please write the value in quotes. Note that Slurm stops the jobs that exceed
 their time limit.
 
+## Accessing workspace files
+
+Slurm jobs find the workspace files at the same path as Kubernetes jobs, which
+is also the value of the `REANA_WORKSPACE` environment variable. On the Slurm
+cluster itself, REANA keeps these files by default under the same path
+relative to your Slurm home directory, for example
+`~/var/reana/users/<user-id>/workflows/<workflow-id>`, and mounts this
+directory at the workspace path in the job's container.
+
 ## Handling large files
 
 The CERN Slurm cluster does not share a common filesystem with the REANA
