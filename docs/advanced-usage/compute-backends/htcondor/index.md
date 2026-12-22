@@ -76,6 +76,13 @@ See [Apptainer containers](../../containers/apptainer/index.md) for why the
 hint is required, the support offered by each compute backend, and a Snakemake
 example.
 
+## Accessing workspace files
+
+HTCondor jobs run in a temporary directory on the execution machine, which
+holds a copy of the workspace files. Its path differs from job to job, so
+REANA sets the `REANA_WORKSPACE` environment variable to this directory. Use it,
+or paths relative to the workspace, to access your files.
+
 ## Aid job scheduling
 
 HTCondor uses priorities to allocate machines to run jobs. With REANA there are two values you can specify to help schedule a job appropriately.
