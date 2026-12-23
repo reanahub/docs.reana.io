@@ -7,7 +7,7 @@ The `reana-client test` command is used to test properties of REANA workflows, l
 
 Feature files are used to define the properties that should be tested. They are written in the Gherkin language, which is an easy to understand, human-readable format. Full documentation on feature files is available [here](https://continuous-reuse.docs.cern.ch/#anatomy-of-a-feature-file).
 
-Test files can be specified in the `reana.yaml` specification file, or passed as arguments to the `reana-client test` command. The command will run the tests defined in the feature files, and return the status (pass/fail) of each test scenario.
+Test files can be specified in the `reana.yaml` specification file, or passed as arguments to the `reana-client test` command. The command will run the tests defined in the feature files, and report whether each test scenario passed, failed or was skipped.
 
 ## Command syntax
 
@@ -84,17 +84,17 @@ Finally, run the test:
 $ reana-client test -w my-roofit-analysis
 ```
 
-The output will show the status (pass/fail) of each test scenario. If the test fails, the reason for the failure will be displayed.
+The output shows whether each test scenario passed, failed or was skipped. For a failed scenario, it also shows the failed step and the reason.
 
 Example output:
 
 ```{ .console .copy-to-clipboard }
-==> Testing file "tests/workspace-files.feature"...
-  -> SUCCESS: Scenario "Input files are present"
-  -> SUCCESS: Scenario "Workflow produces final plot"
-  -> SUCCESS: Scenario "Files are a reasonable size"
-
-3 passed, 0 failed in 2s
+==> Testing file tests/workspace-files.feature
+Scenario "Input files are present" passed.
+Scenario "Workflow produces final plot" passed.
+Scenario "Files are a reasonable size" passed.
+==> Test results
+3 passed
 ```
 
 If, after the workflow has been run, you want to test a different set of properties (for example, to ensure the workflow completes in a certain amount of time), you can specify the test files as arguments to the `reana-client test` command. This allows you to test different properties without having to re-run the workflow.
