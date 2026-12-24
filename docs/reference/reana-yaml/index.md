@@ -225,10 +225,8 @@ You can use `reana-client validate` command to make sure that your `reana.yaml`
 
 ```console
 $ reana-client validate
-==> Verifying REANA specification file... my-analysis/reana.yaml
-  -> SUCCESS: Valid REANA specification file.
-==> Verifying workflow parameters and commands...
-  -> SUCCESS: Workflow parameters and commands appear valid.
+==> Verifying REANA specification file... /home/jdoe/my-analysis/reana.yaml
+Valid REANA specification file.
 ```
 
 If your workflow specification file is not named `reana.yaml` (or `reana.yml`),
@@ -237,14 +235,13 @@ the validation:
 
 ```console
 $ reana-client validate -f reana-debug.yaml
-==> Verifying REANA specification file... my-analysis/reana-debug.yaml
-  -> SUCCESS: Valid REANA specification file.
-==> Verifying workflow parameters and commands...
-  -> SUCCESS: Workflow parameters and commands appear valid.
+==> Verifying REANA specification file... /home/jdoe/my-analysis/reana-debug.yaml
+Valid REANA specification file.
 ```
 
 The `reana-client validate` command will warn you about any errors or problems
-in your `reana.yaml` files.
+in your `reana.yaml` files. Warnings do not make the specification file
+invalid.
 
 ### Validation of workflow input parameters
 
@@ -256,10 +253,9 @@ used in the step commands, a warning will be displayed:
 
 ```console
 $ reana-client validate
-==> Verifying REANA specification file... my-analysis/reana.yaml
-  -> SUCCESS: Valid REANA specification file.
-==> Verifying workflow parameters and commands...
-  -> WARNING: REANA input parameter "myparam" does not seem to be used.
+==> Verifying REANA specification file... /home/jdoe/my-analysis/reana.yaml
+Warning: REANA input parameter "myparam" does not seem to be used.
+Valid REANA specification file.
 ```
 
 Similarly, it will also check that all the input parameters referenced in the step
@@ -267,10 +263,9 @@ commands are properly defined in the input parameters section:
 
 ```console
 $ reana-client validate
-==> Verifying REANA specification file... my-analysis/reana.yaml
-  -> SUCCESS: Valid REANA specification file.
-==> Verifying workflow parameters and commands...
-  -> WARNING: Serial parameter "myparam" found on step "gendata" is not defined in input parameters.
+==> Verifying REANA specification file... /home/jdoe/my-analysis/reana.yaml
+Warning: Serial parameter "myparam" found on step "gendata" is not defined in input parameters.
+Valid REANA specification file.
 ```
 
 This validation is compatible with [Serial](/running-workflows/supported-systems/serial),
@@ -281,63 +276,34 @@ This validation is compatible with [Serial](/running-workflows/supported-systems
 ### Validation of workflow environment images
 
 The `reana-client validate` command has an option `--environments` to perform
-a validation of the environment images specified in the workflows steps. It will
-check that the referenced images have a valid format and point at a valid tag.
-It also verifies the image existence locally and remotely (Docker Hub, GitLab registry).
+a validation of the environment images specified in the workflow steps. These
+checks do not contact any image registry. For instance, they warn about images
+without a fixed tag, which harm reproducibility:
 
 ```console
 $ reana-client validate --environments
-==> Verifying REANA specification file... my-analysis/reana.yaml
-  -> SUCCESS: Valid REANA specification file.
-==> Verifying workflow parameters and commands...
-  -> SUCCESS: Workflow parameters and commands appear valid.
-==> Verifying environments in REANA specification file...
-  -> SUCCESS: Environment image python:2.7-slim has the correct format.
-  -> SUCCESS: Environment image python:2.7-slim exists locally.
-  -> SUCCESS: Environment image python:2.7-slim exists in Docker Hub.
-
-$ reana-client validate --environments
-==> Verifying REANA specification file... my-analysis/reana.yaml
-  -> SUCCESS: Valid REANA specification file.
-==> Verifying workflow parameters and commands...
-  -> SUCCESS: Workflow parameters and commands appear valid.
-==> Verifying environments in REANA specification file...
-  -> WARNING: Using 'latest' tag is not recommended in python environment image.
-  -> SUCCESS: Environment image python:latest exists locally.
-  -> SUCCESS: Environment image python:latest exists in Docker Hub.
+==> Verifying REANA specification file... /home/jdoe/my-analysis/reana.yaml
+Warning: Using "python:latest" without a fixed tag harms reproducibility; pin an explicit version.
+Valid REANA specification file.
 ```
 
-If the image is available locally, it will perform some checks to verify that
-the image user ID and group IDs are the expected. If it is not available locally
-but it publicly available remotely, it is possible to pass the `--pull` option
-to download the image and carry out these checks.
+To check the images themselves, add the `--pull` option. The client then tries
+to pull each image with your local Docker or Podman, using your registry
+credentials, and runs `id` inside the image to check that its default user has
+the UID with which REANA runs the workflow steps and belongs to the required
+group. If the pull fails, the client checks the local copy of the image, if
+there is one:
 
 ```console
-$ reana-client validate --environments
-==> Verifying REANA specification file... my-analysis/reana.yaml
-  -> SUCCESS: Valid REANA specification file.
-==> Verifying workflow parameters and commands...
-  -> SUCCESS: Workflow parameters and commands appear valid.
-==> Verifying environments in REANA specification file...
-  -> WARNING: Environment image gitlab-registry.cern.ch/jdoe/my-analysis:1.0 does not exist locally.
-  -> SUCCESS: Environment image gitlab-registry.cern.ch/jdoe/my-analysis:1.0 exists in GitLab CERN.
-  -> WARNING: UID/GIDs validation skipped, specify `--pull` to enable it.
-
 $ reana-client validate --environments --pull
-==> Verifying REANA specification file... my-analysis/reana.yaml
-  -> SUCCESS: Valid REANA specification file.
-==> Verifying workflow parameters and commands...
-  -> SUCCESS: Workflow parameters and commands appear valid.
-==> Verifying environments in REANA specification file...
-  -> WARNING: Environment image gitlab-registry.cern.ch/jdoe/my-analysis:1.0 does not exist locally.
-  -> SUCCESS: Environment image gitlab-registry.cern.ch/jdoe/my-analysis:1.0 exists in GitLab CERN.
-Unable to find image 'gitlab-registry.cern.ch/jdoe/my-analysis:1.0' locally
-latest: Pulling from jdoe/my-analysis
-89d9c30c1d48: Pulling fs layer
-...
-...
-  -> INFO: Environment image uses UID 0 but will run as UID 1000.
+==> Verifying REANA specification file... /home/jdoe/my-analysis/reana.yaml
+Warning: Image 'python:3.12-slim' default UID is 0 but REANA runs steps as UID 1000.
+Valid REANA specification file.
 ```
+
+The client also warns you if an image cannot be inspected, for example because
+it does not exist or because you do not have access to it. If neither Docker
+nor Podman is installed, the client skips these checks with a warning.
 
 For concrete hands-on examples of REANA workflow validation in practice, please
 see our [blog post](https://blog.reana.io/posts/2021/reana-0.7.3/) describing REANA 0.7.3 release.
