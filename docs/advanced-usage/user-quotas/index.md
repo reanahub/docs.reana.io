@@ -81,9 +81,8 @@ execute any new workflow until the resource usage will be back under the allowed
 limit. In particular, if you have exceeded your CPU quota, there is nothing you
 can do except asking the administrators of your REANA instance to increase your
 CPU quota limit. However, if you have consumed all the available disk space, you
-can download your data and either completely delete some past unnecessary
-workflows, or else remove the largest files, to get your disk space usage under
-quota limits.
+can prune the workspaces of your past workflows, or remove their largest files,
+to get your disk space usage under quota limits.
 
 ### Find workflows consuming the most disk space
 
@@ -97,50 +96,31 @@ $ reana-client list --include-workspace-size --sort size
 NAME                      RUN_NUMBER   CREATED               STARTED               ENDED                 STATUS     SIZE
 reana-demo-root6-roofit   2            2022-05-30T12:50:46   2022-05-30T12:50:58   2022-05-30T12:51:13   finished   180224
 reana-demo-helloworld     1            2022-05-30T11:59:48   2022-05-30T12:00:00   2022-05-30T12:00:15   finished   12288
-reana-demo-root6-roofit   1            2022-05-30T11:59:58   2022-05-30T12:00:09   2022-05-30T12:01:13   deleted    0
 ```
 
-Using the web interface, you can go to REANA's homepage and select the _"Most
-disk quota used"_ option in the _"Sort by"_ dropdown menu:
+Using the web interface, you can go to REANA's homepage and select the _"Highest
+disk usage"_ option in the _"Sort by"_ dropdown menu:
 
-![Sort workflows by "Most disk quota used"](/images/ui-sort-by-most-disk-quota-used.png)
+![Sort workflows by "Highest disk usage"](/images/ui-sort-by-most-disk-quota-used.png)
 
 Workflows will then appear in decreasing order of disk usage: the heaviest
 workflows will be at the top of the list.
 
-### Delete workflows
-
-If there are workflows that you do not need anymore, you can delete them to free
-up some disk space.
-
-Using the command line, when deleting a workflow you can specify the
-`--include-workspace` option to delete all the workflow's files:
-
-```console
-$ reana-client delete -w reana-demo-root6-roofit.2 --include-workspace
-==> SUCCESS: reana-demo-root6-roofit.2 has been deleted
-```
-
-Using the web interface, find the workflow you want to delete, click on the
-three dots on the right to open the dropwdown menu, and select _"Delete
-workflow"_:
-
-!["Delete workflow" menu option](/images/ui-delete-workflow.png)
-
-Make sure that _"Delete also workflow workspace"_ is checked before confirming
-the deletion of the workflow, otherwise the workspace will be kept intact and
-you will not free up any space:
-
-![Dialog to confirm the deletion of a workflow](/images/ui-delete-workflow-confirmation.png)
-
 ### Prune the workspace
 
-Another quick way to free some storage from your workspace is using the
-`reana-client prune` command. This command deletes all the files from the
-workspace of the specified workflow that are not declared in your `reana.yaml`
-as either input or output files. This can free up a significant amount of
-space, but please be very careful to use this command only after you really
-declared all your expected outputs in `reana.yaml`!
+The best way to free disk space is the `reana-client prune` command. This
+command deletes all the files from the workspace of the specified workflow that
+are not declared in your `reana.yaml` as either input or output files. The
+workflow keeps its status and its logs, as well as its declared inputs and
+outputs, such as the final plots. Most of the other files can be recreated by
+running the workflow again.
+
+!!! warning
+
+    Pruning permanently deletes files from the workspace shared by the
+    selected run and its restarts. Before pruning, please check the inputs
+    and outputs declared in the specification of the selected run, and
+    download any other files you want to keep.
 
 For example, with the following content:
 
@@ -156,23 +136,19 @@ running the `prune` command:
 
 ```console
 $ reana-client prune -w reana-demo-root6-roofit
-==> SUCCESS: The workspace has been correctly pruned.
+The workspace has been correctly pruned.
 ```
 
-would mercilessly delete all files except for
+would delete all files except for the declared inputs and
 `statanalysis/fitresults/limit.png`.
 
 Note that you can use the command-line options `--include-inputs` and
 `--include-outputs` to instruct REANA to optionally remove your declared inputs
 and outputs as well.
 
-!!! warning
-
-    It is important to underline once more that running the `prune` command
-    will permanently delete any file from your workspace which is not declared
-    upfront amongst the known `inputs` or amongst the expected `outputs` files.
-    If you are unsure, please make sure that you have downloaded any files you
-    want to keep before running the ``prune`` command.
+Using the web interface, find the workflow you want to prune, click on the
+three dots on the right to open the dropdown menu, and select _"Prune
+workspace"_.
 
 ### Find and delete large files
 
@@ -194,8 +170,8 @@ If some of the files are not important anymore, they can be deleted:
 
 ```console
 $ reana-client rm results/data.root -w reana-demo-root6-roofit.2
-==> SUCCESS: File results/data.root was successfully deleted.
-==> SUCCESS: 154453 bytes freed up.
+File results/data.root was successfully deleted.
+154453 bytes freed up.
 ```
 
 Using the web interface, open the details page of the workflow, move to the
@@ -206,3 +182,23 @@ descending order of size:
 
 You can then proceed to deleting discovered large unnecessary files using the
 command-line client as above.
+
+### Delete workflows
+
+If a workflow was a mistake and you do not want to see it again, you can delete
+it. Please do so sparingly: pruning keeps your workflow with its status, logs,
+inputs and outputs, while deleting removes all its files and hides it from the
+list of your workflows:
+
+```console
+$ reana-client delete -w reana-demo-root6-roofit.2
+reana-demo-root6-roofit.2 has been deleted
+```
+
+Using the web interface, find the workflow you want to delete, click on the
+three dots on the right to open the dropdown menu, and select _"Delete
+workflow"_:
+
+!["Delete workflow" menu option](/images/ui-delete-workflow.png)
+
+Please download any files you want to keep before confirming the deletion.
