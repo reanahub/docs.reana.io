@@ -8,8 +8,8 @@ You can open Jupyter notebook sessions from the REANA-Client as follows:
 
 ```console
 $ reana-client open jupyter -w helloworld
-==> SUCCESS: Interactive session opened successfully
-https://reana.cern.ch/f8be55e4-5d18-43f9-b977-f773fdcab163?token=<your-reana-token>
+Interactive session opened successfully
+https://reana.cern.ch/f8be55e4-5d18-43f9-b977-f773fdcab163?token=<session-secret>
 It could take several minutes to start the interactive session.
 Please note that it will be automatically closed after 7 days of inactivity.
 ```
@@ -23,7 +23,7 @@ Treat the complete URL as confidential and do not share it.
 !!! note "REANA 0.95"
     As of REANA 0.95 release series, the `token` in a notebook URL is a
     secret unique to that interactive session, valid while it remains open.
-    It replaces the REANA user access token shown in the 0.9 examples and
+    It replaces the REANA user access token used in the 0.9 series and
     is not your OIDC access token. Use the complete URL returned by your
     client for either release series.
 
@@ -35,8 +35,8 @@ If you would like to use a different image, you can pass it to the previous comm
 
 ```console
 $ reana-client open -w jupyter --image quay.io/jupyter/scipy-notebook:notebook-7.2.2
-==> SUCCESS: Interactive session opened successfully
-https://reana.cern.ch/f8be55e4-5d18-43f9-b977-f773fdcab163?token=<your-reana-token>
+Interactive session opened successfully
+https://reana.cern.ch/f8be55e4-5d18-43f9-b977-f773fdcab163?token=<session-secret>
 It could take several minutes to start the interactive session.
 Please note that it will be automatically closed after 7 days of inactivity.
 ```

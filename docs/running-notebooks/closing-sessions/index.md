@@ -9,11 +9,11 @@ as follows:
 
 ```console
 $ reana-client list --sessions
-NAME         RUN_NUMBER   CREATED               SESSION_TYPE   SESSION_URI                                                                           SESSION_STATUS
-jupyter      1            2021-12-01T14:33:26   jupyter        https://reana.cern.ch/f8be55e4-5d18-43f9-b977-f773fdcab163?token=<your-reana-token>   created
+NAME         RUN_NUMBER   CREATED               SESSION_TYPE   SESSION_URI                                                                         SESSION_STATUS
+jupyter      1            2021-12-01T14:33:26   jupyter        https://reana.cern.ch/f8be55e4-5d18-43f9-b977-f773fdcab163?token=<session-secret>   created
 
 $ reana-client close -w jupyter
-==> SUCCESS: Interactive session for workflow jupyter was successfully closed
+Interactive session for workflow jupyter was successfully closed
 ```
 
 You would typically use this command after you finished exploring data
@@ -23,7 +23,7 @@ in your interactive session.
 !!! note "REANA 0.95"
     As of REANA 0.95 release series, the `token` in a notebook URL is a
     secret unique to that interactive session, valid while it remains open.
-    It replaces the REANA user access token shown in the 0.9 examples and
+    It replaces the REANA user access token used in the 0.9 series and
     is not your OIDC access token. Use the complete URL returned by your
     client for either release series.
 
@@ -52,8 +52,8 @@ On the command line:
 
 ```console
 $ reana-client open -w my-atlas-recast-analysis jupyter
-==> SUCCESS: Interactive session opened successfully
-https://reana.cern.ch/69882819-b0a2-4aac-bd88-3bb4a4e5937a?token=<your-reana-token>
+Interactive session opened successfully
+https://reana.cern.ch/69882819-b0a2-4aac-bd88-3bb4a4e5937a?token=<session-secret>
 It could take several minutes to start the interactive session.
 Please note that it will be automatically closed after 7 days of inactivity.
 ```
