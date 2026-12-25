@@ -96,7 +96,15 @@ $ reana-client list --include-workspace-size --sort size
 NAME                      RUN_NUMBER   CREATED               STARTED               ENDED                 STATUS     SIZE
 reana-demo-root6-roofit   2            2022-05-30T12:50:46   2022-05-30T12:50:58   2022-05-30T12:51:13   finished   180224
 reana-demo-helloworld     1            2022-05-30T11:59:48   2022-05-30T12:00:00   2022-05-30T12:00:15   finished   12288
+reana-demo-helloworld     2            2022-05-30T13:10:02   2022-05-30T13:10:14   2022-05-30T13:10:29   finished   -
 ```
+
+A dash means that the disk usage of the workflow is not known yet. Depending on
+the configuration of your REANA instance, disk usage may be measured only
+periodically, for example once a day, so recent workflows may show a dash until
+the next measurement. In the JSON output of
+`reana-client list --include-workspace-size --json`, unknown disk usage is
+`null`.
 
 Using the web interface, you can go to REANA's homepage and select the _"Highest
 disk usage"_ option in the _"Sort by"_ dropdown menu:
