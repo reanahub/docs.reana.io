@@ -205,6 +205,8 @@ Show diff between two workflows.
 The ``diff`` command allows to compare two workflows, the workflow_a and
 workflow_b, which must be provided as arguments. The output will show the
 difference in workflow run parameters, the generated files, the logs, etc.
+As ``diff`` does, the command exits with 0 when the workflows do not differ,
+with 1 when they differ, and with 2 on errors.
 
 Examples:
 
