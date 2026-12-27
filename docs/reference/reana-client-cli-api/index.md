@@ -202,9 +202,10 @@ Example:
 
 Show diff between two workflows.
 
-The ``diff`` command allows to compare two workflows, the workflow_a and
-workflow_b, which must be provided as arguments. The output will show the
-difference in workflow run parameters, the generated files, the logs, etc.
+The ``diff`` command compares two workflow runs, workflow_a and workflow_b,
+given as arguments. The output shows the differences in their REANA
+specifications, including the input parameters given when starting them,
+and in the files of their workspaces.
 As ``diff`` does, the command exits with 0 when the workflows do not differ,
 with 1 when they differ, and with 2 on errors. It also exits with 2 when the
 workspaces cannot be compared completely, after showing the differences
