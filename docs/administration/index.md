@@ -25,3 +25,4 @@
 **Managing REANA platform?**
 
 - [Managing users](management/managing-users)
+- [Inspecting runtime objects](management/inspecting-runtime-objects)
