@@ -188,9 +188,12 @@ Examples:
 Delete a workflow.
 
 The ``delete`` command removes workflow run(s) from the database.
-Note that the workspace and any open session attached to it will always be
-deleted, even when ``--include-workspace`` is not specified.
+Note that it also closes any open session attached to the workflow and
+removes its workspace once no other run uses it, even when
+``--include-workspace`` is not specified.
 Note also that you can remove all past runs of a workflow by specifying ``--include-all-runs`` flag.
+Deleting a deleted workflow again completes its cleanup, if it was
+interrupted.
 
 Example:
 
