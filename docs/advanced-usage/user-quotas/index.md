@@ -196,7 +196,8 @@ command-line client as above.
 If a workflow was a mistake and you do not want to see it again, you can delete
 it. Please do so sparingly: pruning keeps your workflow with its status, logs,
 inputs and outputs, while deleting removes all its files and hides it from the
-list of your workflows:
+list of your workflows. Restarted runs of a workflow share the same workspace,
+whose files are removed once the last of these runs is deleted:
 
 ```console
 $ reana-client delete -w reana-demo-root6-roofit.2
